@@ -168,7 +168,7 @@ export const AdpLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
 export const UkgLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
   <svg viewBox="0 0 115 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UKG Kronos" {...props}>
     {/* UKG Teal Mark */}
-    <g fill="#005A70">
+    <g fill="#005A70" className="ukg-text-fill">
       {/* U */}
       <path d="M12 9.5h7.2v17c0 4.2 2.6 6.8 6.8 6.8 4.1 0 6.8-2.6 6.8-6.8v-17H40v17c0 8.5-5.8 14-14 14s-14-5.5-14-14v-17z" />
       {/* K */}
@@ -188,6 +188,7 @@ export const UkgLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
       fontWeight="800"
       letterSpacing="2.5"
       fill="#005A70"
+      className="ukg-text-fill"
     >
       KRONOS
     </text>
@@ -200,8 +201,8 @@ export const BoomiLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
     {/* Boomi Geometric Blue Icon */}
     <g fill="#0076D6">
       <circle cx="16" cy="21" r="13" />
-      <circle cx="16" cy="21" r="6.5" fill="#FFFFFF" />
-      <path d="M16 8v26c7.2 0 13-5.8 13-13S23.2 8 16 8z" fill="#002A54" />
+      <circle cx="16" cy="21" r="6.5" fill="#FFFFFF" className="boomi-center-fill" />
+      <path d="M16 8v26c7.2 0 13-5.8 13-13S23.2 8 16 8z" fill="#002A54" className="boomi-half-fill" />
     </g>
     {/* Boomi Typography */}
     <text

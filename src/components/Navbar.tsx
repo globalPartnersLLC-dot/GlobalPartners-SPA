@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { navigation } from '../data/siteConfig'
 import { Logo } from './Logo'
@@ -12,6 +12,34 @@ type NavbarProps = {
 
 export function Navbar({ theme, onToggleTheme, currentPath = '/', onNavigate }: NavbarProps) {
   const [open, setOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    let rafId: number | null = null
+
+    const updateScrollProgress = () => {
+      rafId = null
+      if (!headerRef.current) return
+      const progress = Math.min(Math.max(window.scrollY / 100, 0), 1)
+      headerRef.current.style.setProperty('--nav-scroll', progress.toFixed(3))
+    }
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateScrollProgress)
+      }
+    }
+
+    updateScrollProgress()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
+  }, [])
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setOpen(false)
@@ -25,7 +53,7 @@ export function Navbar({ theme, onToggleTheme, currentPath = '/', onNavigate }: 
   const normalizedCurrent = normalize(currentPath)
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="nav-shell wrap">
         <Logo onClick={onNavigate ? (e) => handleLinkClick(e, '/') : undefined} />
         <nav id="mobile-navigation" className={`nav-links ${open ? 'nav-open' : ''}`} aria-label="Main navigation">
