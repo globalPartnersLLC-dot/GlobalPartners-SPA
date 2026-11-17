@@ -26,14 +26,15 @@ function getPageComponent(path: string) {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => normalizePath(window.location.pathname))
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    return window.localStorage.getItem('gp-theme') === 'dark' ? 'dark' : 'light'
-  })
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    window.localStorage.setItem('gp-theme', theme)
-  }, [theme])
+    document.documentElement.dataset.theme = 'light'
+    try {
+      window.localStorage.removeItem('gp-theme')
+    } catch {
+      // ignore
+    }
+  }, [])
 
   useEffect(() => {
     const handlePopState = () => {
@@ -54,14 +55,10 @@ export default function App() {
     }
   }
 
-  const toggleTheme = () => setTheme(current => current === 'light' ? 'dark' : 'light')
-
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
         currentPath={currentPath}
         onNavigate={handleNavigate}
       />

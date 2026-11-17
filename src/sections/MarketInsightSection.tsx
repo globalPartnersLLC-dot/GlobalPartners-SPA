@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { ArrowRight, ArrowUpRight, Cpu, Users, Laptop, BarChart3, ShieldCheck, Zap } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CheckCircle2, Cpu, Users, Laptop, BarChart3, ShieldCheck, Zap } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
+import Stepper, { Step } from '../components/Stepper'
 
 const pillars = [
   {
@@ -63,10 +63,6 @@ const pillars = [
 ]
 
 export function MarketInsightSection() {
-  const [activePillarIndex, setActivePillarIndex] = useState(0)
-  const currentPillar = pillars[activePillarIndex]
-  const IconComponent = currentPillar.icon
-
   return (
     <section className="section market-insight-section" id="market-perspective">
       <div className="wrap">
@@ -136,83 +132,102 @@ export function MarketInsightSection() {
             </p>
           </div>
 
-          <div className="pillars-tab-buttons" role="tablist" aria-label="Strategic transformation pillars">
-            {pillars.map((pillar, idx) => {
-              const TabIcon = pillar.icon
-              const isActive = activePillarIndex === idx
-              return (
-                <button
-                  key={pillar.id}
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`pillar-tab-btn ${isActive ? 'active' : ''}`}
-                  onClick={() => setActivePillarIndex(idx)}
-                >
-                  <span className="pillar-tab-icon" style={{ color: isActive ? '#fff' : pillar.color, backgroundColor: isActive ? pillar.color : 'transparent' }}>
-                    <TabIcon size={18} />
-                  </span>
-                  <div className="pillar-tab-text">
-                    <span className="pillar-tab-num">0{idx + 1}</span>
-                    <strong className="pillar-tab-title">{pillar.title}</strong>
-                  </div>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Active Pillar Card Display */}
-          <div className="pillar-content-panel">
-            <div className="pillar-content-left">
-              <div className="pillar-header-badge">
-                <span className="pillar-badge-icon" style={{ backgroundColor: `${currentPillar.color}15`, color: currentPillar.color }}>
-                  <IconComponent size={22} />
-                </span>
-                <div>
-                  <span className="pillar-subtitle">{currentPillar.subtitle}</span>
-                  <h4>{currentPillar.title}</h4>
+          <Stepper
+            initialStep={1}
+            indicator="numbers"
+            orientation="horizontal"
+            transition="slide"
+            linear={false}
+            showFooter={true}
+            backButtonText="Previous"
+            nextButtonText="Next Step"
+            completeButtonText="Finish"
+            theme="light"
+            accentColor="#4169FF"
+            frame={false}
+            radius={16}
+            width="100%"
+            className="gp-pillars-stepper"
+            completedContent={
+              <div className="pillar-complete-panel">
+                <div className="pillar-complete-icon">
+                  <CheckCircle2 size={28} />
+                </div>
+                <h4>Ready to align technology and talent?</h4>
+                <p>
+                  Across digital architecture, specialized IT staffing, and modern workplace enablement, Global Partners helps you move from strategy to reliable execution.
+                </p>
+                <div className="pillar-actions">
+                  <a className="button button-primary" href="/contact/">
+                    Schedule Consultation <ArrowUpRight size={16} />
+                  </a>
+                  <a className="button button-quiet" href="/services/">
+                    Explore All Services <ArrowRight size={16} />
+                  </a>
                 </div>
               </div>
+            }
+          >
+            {pillars.map((pillar) => {
+              const IconComponent = pillar.icon
+              return (
+                <Step key={pillar.id} title={pillar.title}>
+                  <div className="pillar-content-panel">
+                    <div className="pillar-content-left">
+                      <div className="pillar-header-badge">
+                        <span className="pillar-badge-icon" style={{ backgroundColor: `${pillar.color}15`, color: pillar.color }}>
+                          <IconComponent size={22} />
+                        </span>
+                        <div>
+                          <span className="pillar-subtitle">{pillar.subtitle}</span>
+                          <h4>{pillar.title}</h4>
+                        </div>
+                      </div>
 
-              <p className="pillar-summary">{currentPillar.summary}</p>
+                      <p className="pillar-summary">{pillar.summary}</p>
 
-              <div className="pillar-checklist">
-                <h5>Key Capabilities &amp; Focus Areas:</h5>
-                <ul>
-                  {currentPillar.bulletPoints.map((point) => (
-                    <li key={point}>
-                      <span className="check-bullet" style={{ color: currentPillar.color }}>✓</span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                      <div className="pillar-checklist">
+                        <h5>Key Capabilities &amp; Focus Areas:</h5>
+                        <ul>
+                          {pillar.bulletPoints.map((point) => (
+                            <li key={point}>
+                              <span className="check-bullet" style={{ color: pillar.color }}>✓</span>
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
 
-              <div className="pillar-actions">
-                <a className="button button-primary" href={currentPillar.ctaLink}>
-                  {currentPillar.ctaText} <ArrowRight size={16} />
-                </a>
-                <a className="button button-quiet" href="/contact/">
-                  Schedule Consultation <ArrowUpRight size={16} />
-                </a>
-              </div>
-            </div>
+                      <div className="pillar-actions">
+                        <a className="button button-primary" href={pillar.ctaLink}>
+                          {pillar.ctaText} <ArrowRight size={16} />
+                        </a>
+                        <a className="button button-quiet" href="/contact/">
+                          Schedule Consultation <ArrowUpRight size={16} />
+                        </a>
+                      </div>
+                    </div>
 
-            <div className="pillar-content-right">
-              <div className="pillar-stat-box" style={{ borderTopColor: currentPillar.color }}>
-                <span className="pillar-stat-number" style={{ color: currentPillar.color }}>
-                  {currentPillar.stat}
-                </span>
-                <p className="pillar-stat-label">{currentPillar.statLabel}</p>
-              </div>
+                    <div className="pillar-content-right">
+                      <div className="pillar-stat-box" style={{ borderTopColor: pillar.color }}>
+                        <span className="pillar-stat-number" style={{ color: pillar.color }}>
+                          {pillar.stat}
+                        </span>
+                        <p className="pillar-stat-label">{pillar.statLabel}</p>
+                      </div>
 
-              <div className="pillar-preview-note">
-                <strong>Why It Matters Now</strong>
-                <p>
-                  Technology platforms only create leverage when supported by people who understand how to configure, integrate, and scale them. Global Partners unites technical depth with human capability.
-                </p>
-              </div>
-            </div>
-          </div>
+                      <div className="pillar-preview-note">
+                        <strong>Why It Matters Now</strong>
+                        <p>
+                          Technology platforms only create leverage when supported by people who understand how to configure, integrate, and scale them. Global Partners unites technical depth with human capability.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </Step>
+              )
+            })}
+          </Stepper>
         </div>
       </div>
     </section>

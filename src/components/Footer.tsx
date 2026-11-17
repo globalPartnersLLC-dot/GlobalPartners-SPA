@@ -17,6 +17,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="site-footer">
+      <div className="footer-watermark" aria-hidden="true">GLOBAL PARTNERS</div>
       <div className="wrap footer-main">
         <div className="footer-intro">
           <Logo inverse onClick={onNavigate ? (e) => handleClick(e, '/') : undefined} />

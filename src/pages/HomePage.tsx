@@ -6,7 +6,6 @@ import { AboutPreviewSection } from '../sections/AboutPreviewSection'
 import { ServicesPreviewSection } from '../sections/ServicesPreviewSection'
 import { WhyUsPreviewSection } from '../sections/WhyUsPreviewSection'
 import { TechnologySection } from '../sections/TechnologySection'
-import { CareersSection } from '../sections/CareersSection'
 import { QuestionsSection } from '../sections/QuestionsSection'
 
 export function HomePage() {
@@ -20,7 +19,6 @@ export function HomePage() {
       <ServicesPreviewSection />
       <WhyUsPreviewSection />
       <TechnologySection />
-      <CareersSection />
       <QuestionsSection />
     </>
   )
