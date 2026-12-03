@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { ArrowUpRight, MessageSquare, Plus } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { useScrollReveal } from '../components/animations'
@@ -41,14 +41,108 @@ const faqItems = [
   },
 ]
 
+interface FAQAccordionItemProps {
+  id: string
+  number: string
+  question: string
+  answer: string
+  isOpen: boolean
+  onToggle: () => void
+}
+
+function FAQAccordionItem({
+  id,
+  number,
+  question,
+  answer,
+  isOpen,
+  onToggle,
+}: FAQAccordionItemProps) {
+  const contentRef = useRef<HTMLDivElement>(null)
+  const isFirstRender = useRef(true)
+  const [height, setHeight] = useState<number | undefined>(isOpen ? undefined : 0)
+
+  useEffect(() => {
+    // Initial mount: keep height auto if initially open, or 0 if closed
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      setHeight(isOpen ? undefined : 0)
+      return
+    }
+
+    const element = contentRef.current
+    if (!element) return
+
+    if (isOpen) {
+      // Transitioning open: measure scrollHeight, animate to it, then unlock to auto
+      const fullHeight = element.scrollHeight
+      setHeight(fullHeight)
+
+      const timer = setTimeout(() => {
+        setHeight(undefined)
+      }, 310)
+
+      return () => clearTimeout(timer)
+    } else {
+      // Transitioning closed: first set explicit pixel height, then next frame set to 0
+      setHeight(element.scrollHeight)
+
+      const frame = requestAnimationFrame(() => {
+        setHeight(0)
+      })
+
+      return () => {
+        cancelAnimationFrame(frame)
+      }
+    }
+  }, [isOpen])
+
+  return (
+    <div className={`faq-accordion-item ${isOpen ? 'is-open' : ''}`}>
+      <button
+        type="button"
+        className="faq-accordion-trigger"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={`${id}-content`}
+        id={`${id}-trigger`}
+      >
+        <div className="faq-trigger-left">
+          <span className="faq-index">{number}</span>
+          <span className="faq-question-text">{question}</span>
+        </div>
+        <span className="faq-icon-pill" aria-hidden="true">
+          <Plus size={16} className={`faq-plus-icon ${isOpen ? 'is-rotated' : ''}`} />
+        </span>
+      </button>
+
+      <div
+        id={`${id}-content`}
+        role="region"
+        aria-labelledby={`${id}-trigger`}
+        ref={contentRef}
+        className={`faq-accordion-collapse ${isOpen ? 'is-expanded' : ''}`}
+        style={{
+          height: height !== undefined ? `${height}px` : 'auto',
+          overflow: height === undefined ? 'visible' : 'hidden',
+          transition: 'height 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease',
+          opacity: isOpen ? 1 : 0,
+        }}
+      >
+        <div className="faq-answer-inner">
+          <p>{answer}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function QuestionsSection() {
   const { ref, isVisible } = useScrollReveal<HTMLElement>()
-  const [openIds, setOpenIds] = useState<string[]>(['faq-1'])
+  const [openId, setOpenId] = useState<string | null>('faq-1')
 
-  const toggleItem = (id: string) => {
-    setOpenIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    )
+  const handleToggle = (id: string) => {
+    setOpenId((prev) => (prev === id ? null : id))
   }
 
   return (
@@ -79,44 +173,17 @@ export function QuestionsSection() {
 
         <div className={`questions-accordion-wrap reveal-on-scroll ${isVisible ? 'in-view' : ''}`}>
           <div className="questions-list" role="region" aria-label="Frequently Asked Questions">
-            {faqItems.map(({ id, number, question, answer }) => {
-              const isOpen = openIds.includes(id)
-
-              return (
-                <div
-                  key={id}
-                  className={`faq-accordion-item ${isOpen ? 'is-open' : ''}`}
-                >
-                  <button
-                    type="button"
-                    className="faq-accordion-trigger"
-                    onClick={() => toggleItem(id)}
-                    aria-expanded={isOpen}
-                    aria-controls={`${id}-content`}
-                    id={`${id}-trigger`}
-                  >
-                    <div className="faq-trigger-left">
-                      <span className="faq-index">{number}</span>
-                      <span className="faq-question-text">{question}</span>
-                    </div>
-                    <span className="faq-icon-pill" aria-hidden="true">
-                      <Plus size={16} className={`faq-plus-icon ${isOpen ? 'is-rotated' : ''}`} />
-                    </span>
-                  </button>
-
-                  <div
-                    id={`${id}-content`}
-                    role="region"
-                    aria-labelledby={`${id}-trigger`}
-                    className={`faq-accordion-content ${isOpen ? 'is-expanded' : ''}`}
-                  >
-                    <div className="faq-answer-inner">
-                      <p>{answer}</p>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
+            {faqItems.map(({ id, number, question, answer }) => (
+              <FAQAccordionItem
+                key={id}
+                id={id}
+                number={number}
+                question={question}
+                answer={answer}
+                isOpen={openId === id}
+                onToggle={() => handleToggle(id)}
+              />
+            ))}
           </div>
         </div>
       </div>
