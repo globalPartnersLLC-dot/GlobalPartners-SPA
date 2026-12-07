@@ -1,0 +1,15 @@
+# Protect sensitive API configuration, knowledge base JSON, and rate-limit data on Hostinger (Apache/LiteSpeed)
+<IfModule mod_authz_core.c>
+  <FilesMatch "^\.env(\..*)?$|^(gp-knowledge\.json|.*\.log|.*\.ini)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^\.env(\..*)?$|^(gp-knowledge\.json|.*\.log|.*\.ini)$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+Options -Indexes

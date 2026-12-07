@@ -3,3 +3,7 @@ dist/
 *.tsbuildinfo
 .env.local
 .env*.local
+.env
+public/api/.env
+public/api/.ratelimit/
+dist/api/.env

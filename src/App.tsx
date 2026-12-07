@@ -64,7 +64,7 @@ export default function App() {
       />
       <main id="main">{getPageComponent(currentPath)}</main>
       <Footer onNavigate={handleNavigate} />
-      <ChatWidget />
+      <ChatWidget onNavigate={handleNavigate} />
     </>
   )
 }
