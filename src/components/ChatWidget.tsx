@@ -345,12 +345,9 @@ export function ChatWidget({ onNavigate }: ChatWidgetProps) {
         onClick={() => setOpen((value) => !value)}
       >
         {open ? (
-          <X size={22} />
+          <X size={24} aria-hidden="true" />
         ) : (
-          <>
-            <Bot size={22} strokeWidth={2} aria-hidden="true" />
-            <span>Ask GP Guide</span>
-          </>
+          <Bot size={26} strokeWidth={2} aria-hidden="true" />
         )}
       </button>
     </div>

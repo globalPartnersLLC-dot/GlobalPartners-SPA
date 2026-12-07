@@ -2761,18 +2761,17 @@ a {
 }
 
 .chat-launcher {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 0 20px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  margin-left: auto;
   background: var(--btn-primary-bg);
   color: #fff;
   border: 0;
-  border-radius: 26px;
+  border-radius: 50%;
   box-shadow: var(--btn-primary-shadow);
-  font-size: 12.5px;
-  font-weight: 650;
   cursor: pointer;
   transition: var(--btn-transition);
 }
@@ -3156,8 +3155,9 @@ a {
   }
 
   .chat-launcher {
-    min-height: 48px;
-    padding: 0 16px;
+    width: 54px;
+    height: 54px;
+    padding: 0;
   }
 }
 
